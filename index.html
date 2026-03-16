@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>NexusMTA Fórum</title>
+<style>
+body{margin:0;font-family:Segoe UI;background:#2f343c;color:#ddd;}
+header{background:#3a3f46;padding:14px 40px;display:flex;justify-content:space-between;align-items:center;}
+.menu a{margin-right:18px;color:#ccc;text-decoration:none;font-size:14px;cursor:pointer;}
+.menu a:hover{color:#00c28a;}
+.banner{width:1200px;margin:20px auto;background:linear-gradient(135deg,#39b29b,#2a8b77);padding:35px;border-radius:6px;text-align:center;color:white;}
+.banner button{padding:10px 20px;font-size:16px;border:none;border-radius:5px;background:white;color:#2a8b77;cursor:pointer;}
+.container{width:1200px;margin:auto;display:flex;gap:20px;}
+.main{flex:3;}
+.sidebar{flex:1;}
+.category{background:#3a3f46;border-radius:6px;margin-bottom:20px;overflow:hidden;}
+.category-title{background:#2b3036;padding:10px;font-weight:bold;}
+.forum-row{display:flex;align-items:center;padding:14px;border-top:1px solid #444;cursor:pointer;}
+.forum-row:hover{background:#40464f;}
+.forum-info{flex:4;}
+.stats{flex:1;text-align:center;font-size:13px;}
+.lastpost{flex:2;font-size:13px;}
+.panel{background:#3a3f46;padding:15px;border-radius:6px;margin-bottom:20px;font-size:14px;}
+#panelContainer{position:fixed;top:80px;left:50%;transform:translateX(-50%);width:800px;max-height:70vh;overflow:auto;background:#2b3036;border-radius:8px;padding:20px;display:none;z-index:100;}
+#panelContainer button{margin-bottom:15px;cursor:pointer;}
+.card{background:#3a3f46;padding:10px;margin:10px 0;border-radius:6px;border:1px solid #00c28a;}
+.card b{display:block;margin-bottom:5px;}
+input,textarea,select{width:100%;padding:8px;margin:5px 0;border-radius:4px;border:none;}
+.submit-btn{background:#00c28a;color:#fff;padding:10px 15px;border:none;border-radius:4px;cursor:pointer;}
+.submit-btn:hover{background:#00e19c;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="menu">
+    <a data-panel="forums">Fórumok</a>
+    <a data-panel="ucp">UCP</a>
+    <a data-panel="shop">Prémium Shop</a>
+    <a data-panel="discord">Discord</a>
+    <a data-panel="news">Újdonságok</a>
+    <a data-panel="users">Felhasználók</a>
+  </div>
+  <div>
+    <a href="#" id="loginBtn">Bejelentkezés</a> |
+    <a href="#" id="registerBtn">Regisztráció</a>
+  </div>
+</header>
+
+<div class="banner">
+  <h2>Üdvözlünk a NexusMTA hivatalos fórumán!</h2>
+  <p>Játszol a szerveren? Légy te is részese fórumunk közösségének!</p>
+  <button id="bannerRegister">Regisztráció</button>
+</div>
+
+<div class="container">
+  <div class="main">
+    <!-- Általános -->
+    <div class="category">
+      <div class="category-title">Általános</div>
+      <div class="forum-row" data-forum="forumSzabalyzat"><div class="forum-info"><b>Fórum Szabályzat</b><br>Mielőtt a fórumot használni kezded, ezt a szabályzatot kötelező elolvasni.</div><div class="stats">0<br>Téma</div><div class="lastpost">Üres</div></div>
+      <div class="forum-row" data-forum="nexusLS"><div class="forum-info"><b>NexusMTA Los Santos Szerver Szabályzat</b></div><div class="stats">0<br>0</div><div class="lastpost">Üres</div></div>
+      <div class="forum-row" data-forum="nexusLV"><div class="forum-info"><b>NexusMTA Las Venturas Szerver Szabályzat</b></div><div class="stats">0<br>0</div><div class="lastpost">Üres</div></div>
+      <div class="forum-row" data-forum="hirek"><div class="forum-info"><b>Hírek és közlemények</b></div><div class="stats">0<br>0</div><div class="lastpost">Üres</div></div>
+      <div class="forum-row" data-forum="moderator"><div class="forum-info"><b>Fórum moderátorra való panasztétel</b></div><div class="stats">1<br>1</div><div class="lastpost">Minta hozzászólás</div></div>
+      <div class="forum-row" data-forum="forumOtletek"><div class="forum-info"><b>Fórummal kapcsolatos ötletek / hibák</b></div><div class="stats">6<br>10</div><div class="lastpost">Fórum ötlet</div></div>
+    </div>
+
+    <!-- Los Santos -->
+    <div class="category">
+      <div class="category-title">NexusMTA - Los Santos</div>
+      <div class="forum-row" data-forum="szerverFejlesztesLS"><div class="forum-info"><b>Szerver fejlesztések [LS]</b></div><div class="stats">7<br>7</div><div class="lastpost">Februári update</div></div>
+      <div class="forum-row" data-forum="adminTagLS"><div class="forum-info"><b>Admin Tagfelvétel [LS]</b></div><div class="stats">7<br>7</div><div class="lastpost">Minta</div></div>
+      <div class="forum-row" data-forum="frakcioPalyazasLS"><div class="forum-info"><b>Frakció Pályázás [LS]</b></div><div class="stats">5<br>5</div><div class="lastpost">Minta</div></div>
+      <div class="forum-row" data-forum="leirasLS"><div class="forum-info"><b>Leírások [LS]</b></div><div class="stats">22<br>217</div><div class="lastpost">Frakció leírás</div></div>
+      <div class="forum-row" data-forum="otletekLS"><div class="forum-info"><b>Ötletek [LS]</b></div><div class="stats">149<br>716</div><div class="lastpost">Skin pack ötlet</div></div>
+      <div class="forum-row" data-forum="panaszLS"><div class="forum-info"><b>Panaszkönyv [LS]</b></div><div class="stats">893<br>5400</div><div class="lastpost">Jail panasz</div></div>
+      <div class="forum-row" data-forum="foAdminLS"><div class="forum-info"><b>FőAdmin / SzuperAdmin segítségkérés [LS]</b></div><div class="stats">1200<br>3800</div><div class="lastpost">Garázs igénylés</div></div>
+      <div class="forum-row" data-forum="unbanLS"><div class="forum-info"><b>Unban kérelmek [LS]</b></div><div class="stats">822<br>2000</div><div class="lastpost">Unban kérés</div></div>
+      <div class="forum-row" data-forum="bugLS"><div class="forum-info"><b>Gondok / Bugok / Hibák [LS]</b></div><div class="stats">318<br>836</div><div class="lastpost">Bug jelentés</div></div>
+      <div class="forum-row" data-forum="frakciokLS"><div class="forum-info"><b>Frakciók [LS]</b></div><div class="stats">1300<br>4600</div><div class="lastpost">Élményképek</div></div>
+      <div class="forum-row" data-forum="hirdetoLS"><div class="forum-info"><b>Hirdető részleg [LS]</b></div><div class="stats">46<br>111</div><div class="lastpost">Eladási hirdetés</div></div>
+      <div class="forum-row" data-forum="losSantosEletLS"><div class="forum-info"><b>Los Santos Élet [LS]</b></div><div class="stats">107<br>243</div><div class="lastpost">LauraWilliams története</div></div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="panel"><b>Online felhasználók</b><br>KilledGamin<br>LauraWilliams<br><br>Összesen: 4</div>
+    <div class="panel"><b>Online statisztikák</b><br>Online tagok: 2<br>Online vendégek: 2<br>Összes látogató: 4</div>
+    <div class="panel"><b>Névnapok</b><br>Ma: Henrietta<br>Holnap: Gertrúd</div>
+    <div class="panel"><b>Új hozzászólások</b><br>Garázs igénylés<br>Széf igénylés<br>Élményképek</div>
+    <div class="panel"><b>Mai születésnaposok</b><br>-</div>
+  </div>
+</div>
+
+<div id="panelContainer"></div>
+
+<script>
+// Felhasználó mentése
+function checkLogin(){
+  const user = localStorage.getItem('nexusUser');
+  if(user) document.getElementById('loginBtn').innerText = user;
+}
+checkLogin();
+document.getElementById('loginBtn').addEventListener('click', ()=>{
+  const name = prompt("Add meg a felhasználóneved:");
+  if(name){localStorage.setItem('nexusUser',name);checkLogin();alert("Sikeres bejelentkezés!");}
+});
+document.getElementById('registerBtn').addEventListener('click', ()=>{
+  const name = prompt("Válassz karakter nevet:");
+  if(name){localStorage.setItem('nexusUser',name);checkLogin();alert("Sikeres regisztráció!");}
+});
+document.getElementById('bannerRegister').addEventListener('click', ()=>{
+  const name = prompt("Válassz karakter nevet:");
+  if(name){localStorage.setItem('nexusUser',name);checkLogin();alert("Sikeres regisztráció!");}
+});
+
+// Fórum sorok kattintás
+const panelContainer = document.getElementById('panelContainer');
+document.querySelectorAll('.forum-row').forEach(row=>{
+  row.addEventListener('click', ()=>{
+    const forum = row.dataset.forum;
+    openForum(forum);
+  });
+});
+
+function openForum(forum){
+  panelContainer.style.display="block";
+  panelContainer.innerHTML=`<button onclick="closePanel()">Vissza</button><h3>${forum}</h3>`;
+  
+  // Admin Tagfelvétel
+  if(forum==="adminTagLS"){
+    const form = document.createElement('div');
+    form.innerHTML=`
+      <b>Admin Tagfelvétel Kitöltő</b>
+      <input type="text" id="adminName" placeholder="Neved">
+      <input type="text" id="adminAge" placeholder="Életkor">
+      <textarea id="adminReason" placeholder="Miért szeretnél admin lenni?"></textarea>
+      <select id="adminExperience">
+        <option value="">Tapasztalat</option>
+        <option>Soha nem voltam admin</option>
+        <option>Volt admin tapasztalatom</option>
+        <option>Több szerveren admin</option>
+      </select>
+      <button class="submit-btn" onclick="submitAdmin()">Beküldés</button>
+      <div id="adminResponse"></div>
+    `;
+    panelContainer.appendChild(form);
+  }
+
+  // Frakció Pályázás
+  if(forum==="frakcioPalyazasLS"){
+    const form = document.createElement('div');
+    form.innerHTML=`
+      <b>Frakció Pályázás Kitöltő</b>
+      <input type="text" id="frakcioName" placeholder="Frakció neve">
+      <input type="text" id="frakcioLeader" placeholder="Frakció vezető neve">
+      <textarea id="frakcioDesc" placeholder="Frakció leírása"></textarea>
+      <select id="frakcioType">
+        <option value="">Frakció típusa</option>
+        <option>Jogosítvány nélküli</option>
+        <option>Jogosítvánnyal rendelkező</option>
+        <option>VIP/Speciális</option>
+      </select>
+      <button class="submit-btn" onclick="submitFrakcio()">Beküldés</button>
+      <div id="frakcioResponse"></div>
+    `;
+    panelContainer.appendChild(form);
+  }
+}
+
+function closePanel(){panelContainer.style.display="none";}
+
+// Admin Tagfelvétel küldés
+function submitAdmin(){
+  const name=document.getElementById('adminName').value;
+  const age=document.getElementById('adminAge').value;
+  const reason=document.getElementById('adminReason').value;
+  const exp=document.getElementById('adminExperience').value;
+  if(!name||!age||!reason||!exp){alert("Töltsd ki az összes mezőt!"); return;}
+  const card=document.createElement('div'); 
+  card.className='card';
+  card.innerHTML=`<b>Admin Tagfelvétel</b><br>Neve: ${name}<br>Életkor: ${age}<br>Indok: ${reason}<br>Tapasztalat: ${exp}<br><button onclick="sendToOwner(this)">Küldés a tulajdonosnak</button><div class="sendResponse"></div>`;
+  panelContainer.appendChild(card);
+  document.getElementById('adminResponse').innerText="Form kitöltve! Küldés gombbal tudod elküldeni a tulajdonosnak.";
+  document.getElementById('adminName').value=''; document.getElementById('adminAge').value=''; document.getElementById('adminReason').value=''; document.getElementById('adminExperience').value='';
+}
+
+// Frakció Pályázás küldés
+function submitFrakcio(){
+  const name=document.getElementById('frakcioName').value;
+  const leader=document.getElementById('frakcioLeader').value;
+  const desc=document.getElementById('frakcioDesc').value;
+  const type=document.getElementById('frakcioType').value;
+  if(!name||!leader||!desc||!type){alert("Töltsd ki az összes mezőt!"); return;}
+  const card=document.createElement('div'); 
+  card.className='card';
+  card.innerHTML=`<b>Frakció Pályázás</b><br>Frakció neve: ${name}<br>Vezető: ${leader}<br>Leírás: ${desc}<br>Típus: ${type}<br><button onclick="sendToOwner(this)">Küldés a tulajdonosnak</button><div class="sendResponse"></div>`;
+  panelContainer.appendChild(card);
+  document.getElementById('frakcioResponse').innerText="Form kitöltve! Küldés gombbal tudod elküldeni a tulajdonosnak.";
+  document.getElementById('frakcioName').value=''; document.getElementById('frakcioLeader').value=''; document.getElementById('frakcioDesc').value=''; document.getElementById('frakcioType').value='';
+}
+
+// Küldés gomb funkció
+function sendToOwner(button){
+  const responseDiv = button.nextElementSibling;
+  responseDiv.innerText="Küld el a tulajdonosnak ezt képként DC:KilledGamin!";
+  button.disabled = true;
+  button.innerText="Elküldve";
+}
+</script>
+
+</body>
+</html>
